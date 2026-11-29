@@ -204,7 +204,7 @@ def main() -> None:
     ax1.legend(loc="lower left", frameon=True, framealpha=0.92)
 
     ax2.loglog(ns_rad, mc_r, "--^", color="#7f7f7f", lw=1.7, ms=5.0, label=r"McDiarmid $\widehat{\mathfrak{R}}_n + \sqrt{\frac{\ln(1/\delta)}{2n}}$")
-    ax2.loglog(ns_rad, sb_r, "-s", color="#1f77b4", lw=2.0, ms=5.2, label=r"Thm. 5.1(a) self-bounding ceiling")
+    ax2.loglog(ns_rad, sb_r, "-s", color="#1f77b4", lw=2.0, ms=5.2, label=r"Thm. 5.1(b) self-bounding ceiling")
     ax2.loglog(ns_rad, pop_r, "-o", color="#2ca02c", lw=1.9, ms=5.0, label=r"Empirical mean $\mathfrak{R}_n(\mathcal{F})$ ($p_{\mathrm{act}}=0.04$)")
     ax2.set_title(r"(b) Self-Bounding vs. McDiarmid Rademacher ($\delta=0.05$)")
     ax2.set_xlabel("Sample size $n$")
