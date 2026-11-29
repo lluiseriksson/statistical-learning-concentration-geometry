@@ -130,7 +130,7 @@ def main() -> None:
     ax1.set_ylim(0.0, 1.03)
     ax1.legend(loc="lower right", frameon=True, framealpha=0.92)
 
-    ax2.loglog(lams, bv_hi_v, "-.", color="#7f7f7f", lw=1.5, label=r"Thm. 3.1(a--b) closed-form ceiling")
+    ax2.loglog(lams, bv_hi_v, "-.", color="#7f7f7f", lw=1.5, label=r"Thm. 3.1(a,b) closed-form ceiling")
     ax2.loglog(lams, r_hi_v, "--", color="#d62728", lw=1.7, label=r"Thm. 3.1(b) $\mathcal{R}_{\mathrm{in}}/(1-\epsilon)$")
     ax2.loglog(lams, r_out_v, "-", color="#1f77b4", lw=2.0, label=r"Exact out-of-sample $\mathcal{R}_{\mathrm{out}}(\lambda)$")
     ax2.loglog(lams, r_in_v, ":", color="#444444", lw=1.5, label=r"Exact in-sample $\mathcal{R}_{\mathrm{in}}(\lambda)$")
@@ -205,7 +205,7 @@ def main() -> None:
 
     ax2.loglog(ns_rad, mc_r, "--^", color="#7f7f7f", lw=1.7, ms=5.0, label=r"McDiarmid $\widehat{\mathfrak{R}}_n + \sqrt{\frac{\ln(1/\delta)}{2n}}$")
     ax2.loglog(ns_rad, sb_r, "-s", color="#1f77b4", lw=2.0, ms=5.2, label=r"Thm. 5.1(b) self-bounding ceiling")
-    ax2.loglog(ns_rad, pop_r, "-o", color="#2ca02c", lw=1.9, ms=5.0, label=r"Empirical mean $\mathfrak{R}_n(\mathcal{F})$ ($p_{\mathrm{act}}=0.04$)")
+    ax2.loglog(ns_rad, pop_r, "-o", color="#2ca02c", lw=1.9, ms=5.0, label=r"Empirical mean $\widehat{\mathfrak{R}}_n(\mathcal{F})$ ($p_{\mathrm{act}}=0.04$)")
     ax2.set_title(r"(b) Self-Bounding vs. McDiarmid Rademacher ($\delta=0.05$)")
     ax2.set_xlabel("Sample size $n$")
     ax2.set_ylabel(r"Rademacher complexity bound")
