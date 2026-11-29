@@ -196,7 +196,7 @@ def main() -> None:
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.2, 4.1))
     ax1.semilogy(ts, ber_tails, "--", color="#7f7f7f", lw=1.8, label=r"Matrix Bernstein $d\exp(-\frac{t^2/2}{v+Lt/3})$")
-    ax1.semilogy(ts, ben_tails, "-", color="#1f77b4", lw=2.0, label=r"Thm. 4.1(b) Matrix Bennett $d\exp(-\frac{v}{L^2}h(\frac{Lt}{v}))$")
+    ax1.semilogy(ts, ben_tails, "-", color="#1f77b4", lw=2.0, label=r"Thm. 4.1(a) Matrix Bennett $d\exp(-\frac{v}{L^2}h(\frac{Lt}{v}))$")
     ax1.set_title(r"(a) Matrix Bennett vs. Bernstein ($v=1, L=1, d=10$)")
     ax1.set_xlabel("Deviation threshold $t$")
     ax1.set_ylabel("Tail probability bound")

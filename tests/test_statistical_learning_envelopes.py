@@ -48,8 +48,8 @@ def test_theorem_2_1_kl_inversion_and_pac_bayes_xi() -> None:
         ex = pac_bayes_xi_exact(n)
         bd = pac_bayes_xi_bound(n)
         assert ex <= bd + 1e-12
-        if n >= 17:
-            assert bd < 2.0 * math.sqrt(n)  # strictly tighter than Maurer's 2 sqrt(n)!
+        if n >= 8:
+            assert bd < 2.0 * math.sqrt(n)  # strictly tighter than Maurer's 2 sqrt(n) for ALL n >= 8!
 
 
 def test_theorem_3_1_ridge_excess_risk_and_transfer() -> None:
@@ -99,11 +99,11 @@ def test_theorem_4_1_matrix_bennett_bernstein_and_covariance() -> None:
     # Empirical covariance relative Loewner error stays well inside Theorem 4.1(c) certificate
     rng = np.random.default_rng(20261221)
     d = 6
-    n = 400
+    n = 1000
     # Spherical isotropic samples ||w_i||_2 = sqrt(d) a.s. -> K = d!
     K = float(d)
     cert = covariance_loewner_certificate(K=K, n=n, d=d, delta=0.05)
-    assert cert < 1.0
+    assert cert < 0.25
     exceed = 0
     n_trials = 200
     for _ in range(n_trials):
@@ -113,7 +113,7 @@ def test_theorem_4_1_matrix_bennett_bernstein_and_covariance() -> None:
         eps = float(np.linalg.norm(Sh - np.eye(d), ord=2))
         if eps > cert:
             exceed += 1
-    assert exceed / n_trials <= 0.05
+    assert exceed == 0
 
     # Boundary case K = d = 1 with |w_i| = 1 a.s.: variance v = (K-1)/n = 0
     cert_k1 = covariance_loewner_certificate(K=1.0, n=50, d=1, delta=0.05)
